@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interactive Quiz App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .quiz-container {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+
+        .option {
+            background: #e2e8f0;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #cbd5e1;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            background: #1e293b;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #334155;
+        }
+
+        .result {
+            text-align: center;
+            font-size: 18px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h2 id="question">Question Text</h2>
+
+    <div class="option" onclick="selectAnswer(0)" id="opt0"></div>
+    <div class="option" onclick="selectAnswer(1)" id="opt1"></div>
+    <div class="option" onclick="selectAnswer(2)" id="opt2"></div>
+    <div class="option" onclick="selectAnswer(3)" id="opt3"></div>
+
+    <button onclick="nextQuestion()">Next</button>
+
+    <p class="result" id="result"></p>
+</div>
+
+<script>
+    const quizData = [
+        {
+            question: "Which language is used for web structure?",
+            options: ["CSS", "HTML", "JavaScript", "Python"],
+            answer: 1
+        },
+        {
+            question: "Which language adds interactivity?",
+            options: ["HTML", "CSS", "JavaScript", "C++"],
+            answer: 2
+        },
+        {
+            question: "Which tag links CSS?",
+            options: ["<script>", "<style>", "<css>", "<link>"],
+            answer: 3
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let selected = null;
+
+    function loadQuestion() {
+        let q = quizData[currentQuestion];
+        document.getElementById("question").innerText = q.question;
+        for (let i = 0; i < 4; i++) {
+            document.getElementById("opt" + i).innerText = q.options[i];
+        }
+        selected = null;
+    }
+
+    function selectAnswer(index) {
+        selected = index;
+    }
+
+    function nextQuestion() {
+        if (selected === null) {
+            alert("Please select an option");
+            return;
+        }
+
+        if (selected === quizData[currentQuestion].answer) {
+            score++;
+        }
+
+        currentQuestion++;
+
+        if (currentQuestion < quizData.length) {
+            loadQuestion();
+        } else {
+            document.querySelector(".quiz-container").innerHTML =
+                `<h2>Quiz Completed</h2>
+                 <p class="result">Your Score: ${score}/${quizData.length}</p>`;
+        }
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
